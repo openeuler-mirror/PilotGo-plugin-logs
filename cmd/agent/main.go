@@ -33,7 +33,7 @@ func main() {
 		init error control、resource release、goroutine end management
 	*/
 	ermanager, err := resourcemanage.CreateErrorReleaseManager(global.RootCtx, Close)
-	if err != nil {
+	if nil != err {
 		sdklogger.Fatal(err.Error())
 	}
 	global.ERManager = ermanager
