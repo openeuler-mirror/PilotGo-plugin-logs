@@ -220,7 +220,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 			global.ERManager.ErrorTransmit("journald", "warn", errors.New("cancelctx canceled, jclient.WriteMessageToClient() exit"), false, false)
 			return
 		case data, open := <-jclient.dataCh:
-			if !open {
+			if open == false {
 				global.ERManager.ErrorTransmit("journald", "warn", errors.New("journalctl stdout pipe closed"), false, false)
 				jclient.Close(true, false, false)
 				return
