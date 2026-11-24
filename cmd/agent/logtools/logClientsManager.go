@@ -121,7 +121,7 @@ func (lcm *LogClientManagement) LogTimeline() error {
 			entry_count := make(map[string]string)
 			for _, _unit := range tmpjclient.UnitsMap["systemd"] {
 				since := t.Local().Format("2024-01-02 15:04:05")
-				until := t.Add(-60 * time.Second).Local().Format("2024-01-02 15:04:05")
+				until := t.Add((-60 * time.Second)).Local().Format("2024-01-02 15:04:05")
 				cmd = exec.Command("/bin/bash", "-c", "journalctl", "--quiet", "--no-pager", "--unit", _unit+".service", "--since", since, "--until", until, "|", "wc", "-l")
 				outputBytes, err := cmd.CombinedOutput()
 				if err != nil {
