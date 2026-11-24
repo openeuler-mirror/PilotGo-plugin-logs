@@ -552,7 +552,7 @@ func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *
 	if len(_options.Transport) != 0 {
 		_initOptions = append(_initOptions, fmt.Sprintf("_TRANSPORT=%s", _options.Transport))
 	}
-	if _options.User != "" {
+	if len(_options.User) != 0 {
 		uid := strings.Split(_options.User, ":")[1]
 		if uid == "" {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("user field in options is invalid: %s", _options.User), false, false)
