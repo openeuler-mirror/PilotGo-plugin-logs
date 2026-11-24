@@ -31,7 +31,7 @@ func FileReadBytes(filePath string) ([]byte, error) {
 	defer f.Close()
 
 	var content []byte
-	readbuff := make([]byte, 1024*4)
+	readbuff := (make([]byte, 1024*4))
 	for {
 		n, err := f.Read(readbuff)
 		if err != nil {
