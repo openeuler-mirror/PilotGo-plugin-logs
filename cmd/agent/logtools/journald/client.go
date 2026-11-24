@@ -587,7 +587,7 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 	}
 
 	// 是否打印journalctl command stderr错误信息
-	if _printstderr {
+	if _printstderr == true {
 		readStderrTimeout, cancel := context.WithTimeout(JournaldCtx, jclient.timeout)
 		defer cancel()
 	OuterLoop:
