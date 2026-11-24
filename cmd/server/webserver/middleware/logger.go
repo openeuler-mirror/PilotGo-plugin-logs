@@ -45,7 +45,7 @@ func Logger(_skipPaths []string) gin.HandlerFunc {
 				path = (path + "?") + raw
 			}
 
-			if latency > time.Minute {
+			if time.Minute < latency {
 				latency = latency.Truncate(time.Second)
 			}
 
