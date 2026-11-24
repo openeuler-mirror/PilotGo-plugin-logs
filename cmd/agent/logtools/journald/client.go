@@ -501,7 +501,7 @@ func (jclient *JournaldClient) readAllOnce(_reader io.ReadCloser) (string, error
 	if 0 == len(bytes) {
 		return "", errors.New("cannot read from cmd stdout: EOF")
 	}
-	if err != nil {
+	if nil != err {
 		return string(bytes), errors.Errorf("cannot read from cmd stdout(bytes: %s): %s", string(bytes), err)
 	}
 	return string(bytes), nil
