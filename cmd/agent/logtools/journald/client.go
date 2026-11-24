@@ -309,7 +309,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 				jdata.Type = public.UnitData
 				if "abnormal" != data.Data.(string) {
 					systemd_units_raw := strings.Split(data.Data.(string), "\n")
-					if err := jclient.generateUnitsMap(systemd_units_raw); err != nil {
+					if err := jclient.generateUnitsMap(systemd_units_raw); nil != err {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Wrap(err, " "), false, true)
 					}
 					jdata.Data = jclient.UnitsMap
