@@ -177,7 +177,7 @@ OuterLoop:
 
 func (jclient *JournaldClient) ProcessData(_cmd *exec.Cmd, _data_type public.StdoutDataType) {
 	cmd_stdout, err := _cmd.StdoutPipe()
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("cannot get stdout pipe: %s", err), false, false)
 		jclient.Close(true, false, false)
 		return
