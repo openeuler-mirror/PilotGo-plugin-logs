@@ -53,7 +53,7 @@ func InitConfig() {
 	Global_Config = (&ServerConfig{})
 
 	err = (yaml.Unmarshal(bytes, Global_Config))
-	if err != nil {
+	if nil != err {
 		fmt.Printf("yaml unmarshal failed: %s\n", err.Error())
 		os.Exit(1)
 	}
