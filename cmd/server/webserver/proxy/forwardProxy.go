@@ -297,7 +297,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 						w.Close(true, false, false)
 						return
 					}
-					if ishttp {
+					if ishttp == true {
 						w.targetURL = fmt.Sprintf("ws://%s/ws/entry", jmsg.Data.(string))
 					}
 					if !ishttp {
