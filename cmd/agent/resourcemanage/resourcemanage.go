@@ -98,7 +98,7 @@ func (erm *ErrorReleaseManagement) errorFactory() {
 			}
 
 			if nil != _terror.Err {
-				if !_terror.PrintStack && !_terror.ExitAfterPrint {
+				if _terror.PrintStack == false && !_terror.ExitAfterPrint {
 					erm.output(_terror)
 				} else if _terror.PrintStack && !_terror.ExitAfterPrint {
 					logger.ErrorStack(erm.errorStackMsg(_terror.Module), _terror.Err)
