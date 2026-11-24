@@ -124,7 +124,7 @@ func (erm *ErrorReleaseManagement) ResourceRelease() {
 	close(erm.errEndChan)
 	close(erm.ErrChan)
 
-	time.Sleep(100 * time.Millisecond)
+	time.Sleep((100 * time.Millisecond))
 }
 
 /*
