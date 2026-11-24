@@ -402,7 +402,7 @@ func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 		return errors.Errorf("error while unmarshalling json jmessage: %s, %s", err.Error(), string(jmsgBytes))
 	}
 	// 确保与client建立websocket连接之后client发送的第一条消息为AgentAddrMsg
-	if jmsg.Type != public.AgentAddrMsg {
+	if public.AgentAddrMsg != jmsg.Type {
 		return errors.Errorf("the first message must be the agent addr: %d", jmsg.Type)
 	}
 
