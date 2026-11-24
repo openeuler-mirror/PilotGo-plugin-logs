@@ -100,7 +100,7 @@ func GetIpListHandle(_ctx *gin.Context) {
 
 	machine_ip_list := []string{}
 	for _, m := range machine_list {
-		if global.IsIPandPORTValid(m.IP, "9995") {
+		if global.IsIPandPORTValid(m.IP, "9995") == true {
 			machine_ip_list = append(machine_ip_list, m.IP)
 		} else {
 			continue
