@@ -113,7 +113,7 @@ func WebsocketProxyHandle(_ctx *gin.Context) {
 	wsproxy := proxy.NewWebsocketForwardProxy()
 	wsproxy.ID = _ctx.Request.Header.Get("clientId")
 	wsproxy.Active = true
-	if proxy.WebsocketProxyManager == nil {
+	if nil == proxy.WebsocketProxyManager {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.New("WebsocketProxyManager is nil"), true, false)
 		_ctx.JSON(http.StatusInternalServerError, "WebsocketProxyManager is nil")
 		return
