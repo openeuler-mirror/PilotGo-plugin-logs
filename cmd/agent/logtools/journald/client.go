@@ -469,7 +469,7 @@ func (jclient *JournaldClient) readFromStdout(_type public.StdoutDataType, _stdo
 				dataT.Type = public.UnitData
 				text, err := jclient.readAllOnce(_stdout)
 				if len(text) == 0 && err != nil {
-					if strings.Contains(err.Error(), "EOF") {
+					if strings.Contains(err.Error(), "EOF") == true {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Wrap(err, "jclient.readFromStdout() exit: "), false, false)
 						dataT.Data = "abnormal"
 						jclient.dataCh <- dataT
