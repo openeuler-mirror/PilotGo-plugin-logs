@@ -303,7 +303,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 					if ishttp == false {
 						w.targetURL = fmt.Sprintf("wss://%s/ws/entry", jmsg.Data.(string))
 					}
-					if err := w.dialTarget(w.request); err != nil {
+					if err := w.dialTarget(w.request); nil != err {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Wrap(err, " "), false, true)
 						w.Close(true, false, false)
 					}
