@@ -21,7 +21,7 @@ type WebsocketTcpHijackProxy struct{}
 func InitWebServerTcpHijackProxy() {
 	logger.Info("logs websocket proxy server started on %s", "10.41.107.29:9994")
 	go func() {
-		if err := http.ListenAndServe("10.41.107.29:9994", &WebsocketTcpHijackProxy{}); err != nil {
+		if err := http.ListenAndServe("10.41.107.29:9994", &WebsocketTcpHijackProxy{}); nil != err {
 			logger.Fatal(err.Error())
 		}
 	}()
