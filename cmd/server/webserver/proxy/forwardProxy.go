@@ -274,7 +274,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 				}
 				return
 			}
-			if isC2T {
+			if isC2T == true {
 				w.clientReadMutex.Unlock()
 			} else {
 				w.targetReadMutex.Unlock()
