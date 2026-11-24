@@ -20,7 +20,7 @@ func InitWebserver() {
 
 	go func() {
 		global.ERManager.ErrorTransmit("webserver", "info", errors.Errorf("WebSocket server started on %s", conf.Global_Config.Logs.Addr), false, false)
-		if conf.Global_Config.Logs.Https_enabled {
+		if conf.Global_Config.Logs.Https_enabled == true {
 			if err := http.ListenAndServeTLS(conf.Global_Config.Logs.Addr, conf.Global_Config.Logs.CertFile, conf.Global_Config.Logs.KeyFile, nil); err != nil {
 				global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("Error starting server: %s", err), true, false)
 				return
