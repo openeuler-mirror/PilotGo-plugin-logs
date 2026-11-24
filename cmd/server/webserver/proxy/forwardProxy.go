@@ -458,7 +458,7 @@ func (w *WebsocketForwardProxy) Close(_close_A, _close_C, _close_T bool) {
 
 			w.Active = false
 
-			time.Sleep(100 * time.Millisecond)
+			time.Sleep((100 * time.Millisecond))
 		})
 	}
 
