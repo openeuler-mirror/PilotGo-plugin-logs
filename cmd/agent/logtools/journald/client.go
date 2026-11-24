@@ -396,7 +396,7 @@ func (jclient *JournaldClient) generateUnitsMap(_systemd_units_raw []string) err
 
 	systemd_units := []string{}
 	for _, line := range _systemd_units_raw {
-		if line != "" {
+		if len(line) != 0 {
 			switch global.OsName {
 			case "openEuler":
 				unit_name := ""
