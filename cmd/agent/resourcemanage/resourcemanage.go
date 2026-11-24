@@ -137,7 +137,7 @@ func (erm *ErrorReleaseManagement) ResourceRelease() {
 @print_stack: 是否打印异常日志错误链，打印错误链时默认severity为error
 */
 func (erm *ErrorReleaseManagement) ErrorTransmit(_module, _severity string, _err error, _exit_after_print, _print_stack bool) {
-	if _exit_after_print {
+	if _exit_after_print == true {
 		ctx, cancel := context.WithCancel(erm.cancelCtx)
 		erm.ErrChan <- &FinalError{
 			Err:            _err,
