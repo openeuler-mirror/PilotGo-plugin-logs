@@ -532,7 +532,7 @@ func (jclient *JournaldClient) readFromStderr(_stderr io.ReadCloser) {
 }
 
 func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *public.JournalctlOptions) []string {
-	if _options.Notail {
+	if _options.Notail == true {
 		_initOptions = append(_initOptions, "--no-tail")
 	} else {
 		_initOptions = append(_initOptions, "--follow")
