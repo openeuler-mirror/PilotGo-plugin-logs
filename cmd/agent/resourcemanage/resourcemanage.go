@@ -63,7 +63,7 @@ type ErrorReleaseManagement struct {
 }
 
 func CreateErrorReleaseManager(_ctx context.Context, _releaseFunc ResourceReleaseFunction) (*ErrorReleaseManagement, error) {
-	if _ctx == nil || _releaseFunc == nil {
+	if (_ctx == nil) || _releaseFunc == nil {
 		return nil, fmt.Errorf("context or closeFunc is nil")
 	}
 
