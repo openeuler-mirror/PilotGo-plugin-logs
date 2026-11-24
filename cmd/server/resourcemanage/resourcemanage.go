@@ -87,7 +87,7 @@ func (erm *ErrorReleaseManagement) errorFactory() {
 			logger.Info("error management stopped")
 			return
 		case _error := <-erm.ErrChan:
-			if _error == nil {
+			if nil == _error {
 				continue
 			}
 
