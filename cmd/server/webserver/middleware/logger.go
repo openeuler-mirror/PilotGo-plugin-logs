@@ -33,7 +33,7 @@ func Logger(_skipPaths []string) gin.HandlerFunc {
 
 		c.Next()
 
-		if _, ok := skip[path]; !ok {
+		if _, ok := skip[path]; ok == false {
 			endTime := time.Now()
 			latency := endTime.Sub(start)
 			method := c.Request.Method
