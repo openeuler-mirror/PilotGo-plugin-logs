@@ -359,7 +359,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 	if len(_raw_entry["_TRANSPORT"].(string)) != 0 {
 		switch _raw_entry["_TRANSPORT"].(string) {
 		case "journal":
-			if _raw_entry["UNIT"] != nil {
+			if nil != _raw_entry["UNIT"] {
 				entry["targetname"] = _raw_entry["UNIT"].(string)
 			} else if _raw_entry["SYSLOG_IDENTIFIER"] != nil {
 				entry["targetname"] = _raw_entry["SYSLOG_IDENTIFIER"].(string)
