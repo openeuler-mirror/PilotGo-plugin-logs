@@ -38,7 +38,7 @@ func (peb PageEntryBuffSortByTimestamp) Less(i, j int) bool {
 		return true
 	}
 	i_timestamp_int64, err := strconv.ParseInt(i_raw_entry["__REALTIME_TIMESTAMP"].(string), 10, 64)
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("logtools", "error", errors.Errorf("fail to parse timestamp %s: %s", i_raw_entry["__REALTIME_TIMESTAMP"].(string), err.Error()), false, true)
 		return true
 	}
