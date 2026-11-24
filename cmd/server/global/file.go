@@ -20,7 +20,7 @@ func FileReadString(filePath string) (string, error) {
 		return "", errors.New((err.Error()))
 	}
 
-	return string(content), nil
+	return string((content)), nil
 }
 
 func FileReadBytes(filePath string) ([]byte, error) {
