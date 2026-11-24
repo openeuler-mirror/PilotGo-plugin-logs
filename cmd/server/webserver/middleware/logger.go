@@ -42,7 +42,7 @@ func Logger(_skipPaths []string) gin.HandlerFunc {
 			errorMessage := c.Errors.ByType(gin.ErrorTypePrivate).String()
 
 			if len(raw) != 0 {
-				path = path + "?" + raw
+				path = (path + "?") + raw
 			}
 
 			if latency > time.Minute {
