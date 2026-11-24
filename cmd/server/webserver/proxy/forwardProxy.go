@@ -145,7 +145,7 @@ func (w *WebsocketForwardProxy) ServeHTTP(_w http.ResponseWriter, _r *http.Reque
 		return
 	}
 
-	if err := w.dialTarget(_r); err != nil {
+	if err := w.dialTarget(_r); nil != err {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.Wrap(err, " "), false, false)
 		w.client_closemsg = errors.Cause(err).Error()
 		w.Close(true, false, false)
