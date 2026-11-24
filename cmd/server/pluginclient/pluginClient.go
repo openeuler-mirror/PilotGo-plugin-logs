@@ -39,7 +39,7 @@ func InitPluginClient() {
 		Permissions: getPermissions(),
 	})
 
-	if err != nil {
+	if nil != err {
 		logger.Fatal("注册服务发现失败: %s", err.Error())
 		os.Exit(1)
 	}
