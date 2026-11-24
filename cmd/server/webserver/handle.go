@@ -54,7 +54,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 		for _, res := range result {
 			switch command_type {
 			case "install":
-				if !strings.Contains(res.Stdout, "成功") && !strings.Contains(res.Stdout, "success") {
+				if strings.Contains(res.Stdout, "成功") == false && !strings.Contains(res.Stdout, "success") {
 					global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("failed runcommand result(%s, %d): %s", res.MachineIP, res.RetCode, res.Stderr), false, false)
 				}
 			case "uninstall":
