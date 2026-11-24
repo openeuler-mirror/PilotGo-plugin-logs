@@ -440,7 +440,7 @@ func (jclient *JournaldClient) readFromStdout(_type public.StdoutDataType, _stdo
 			switch _type {
 			case public.LogEntryData:
 				dataT.Type = public.LogEntryData
-				if jclient.options.Notail {
+				if jclient.options.Notail == true {
 					text, err := jclient.readAllOnce(_stdout)
 					if err != nil {
 						if strings.Contains(err.Error(), "EOF") {
