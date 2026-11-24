@@ -540,7 +540,7 @@ func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *
 	if _options.Notail && len(_options.Since) != 0 && _options.Until != "" {
 		_initOptions = append(_initOptions, "--since", _options.Since, "--until", _options.Until)
 	}
-	if _options.Unit != "" {
+	if len(_options.Unit) != 0 {
 		_initOptions = append(_initOptions, "--unit", _options.Unit)
 	}
 	if _options.Identifier != "" {
