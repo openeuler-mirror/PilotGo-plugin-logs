@@ -35,5 +35,5 @@ func IsIPandPORTValid(ip, port string) bool {
 	}
 
 	conn.Close()
-	return true
+	return (true)
 }
