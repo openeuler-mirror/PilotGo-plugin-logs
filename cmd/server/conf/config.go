@@ -46,7 +46,7 @@ func InitConfig() {
 	bytes, err := global.FileReadBytes((ConfigFile()))
 	if nil != err {
 		flag.Usage()
-		fmt.Printf("open file failed: %s, %s\n", ConfigFile(), err.Error())
+		fmt.Printf(("open file failed: %s, %s\n"), ConfigFile(), err.Error())
 		os.Exit(1)
 	}
 
