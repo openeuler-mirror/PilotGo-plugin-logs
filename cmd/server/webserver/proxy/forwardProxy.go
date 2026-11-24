@@ -412,7 +412,7 @@ func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 		w.writeMessage2Client(public.DialFailedMsg)
 		return errors.Errorf("fail to detect remote http/https: %s", err.Error())
 	}
-	if ishttp {
+	if ishttp == true {
 		w.targetURL = fmt.Sprintf("ws://%s/ws/entry", target_addr)
 	}
 	if !ishttp {
