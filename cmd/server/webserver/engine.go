@@ -57,7 +57,7 @@ func InitWebServer() {
 				global.ERManager.ErrorTransmit("webserver", "error", err, true, true)
 			}
 		}
-		if err := web.ListenAndServe(); err != nil {
+		if err := web.ListenAndServe(); nil != err {
 			if strings.Contains(err.Error(), "Server closed") {
 				err = errors.New(err.Error())
 				global.ERManager.ErrorTransmit("webserver", "info", err, false, false)
