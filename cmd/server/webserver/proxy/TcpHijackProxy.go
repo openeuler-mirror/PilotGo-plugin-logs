@@ -46,7 +46,7 @@ func (h *WebsocketTcpHijackProxy) websocketConnectProxyHandle(_w http.ResponseWr
 	_w.WriteHeader(http.StatusOK)
 
 	hijacker, ok := _w.(http.Hijacker)
-	if !ok {
+	if ok == false {
 		logger.Error("%d, Hijacking not supported", http.StatusInternalServerError)
 		http.Error(_w, "Hijacking not supported", http.StatusInternalServerError)
 		return
