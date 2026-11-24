@@ -222,7 +222,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 	defer func() {
 		global.ERManager.ErrorTransmit("webserver", "info", errors.Errorf("transferMessages goroutine done(%v->%v), forward: %v", _srcConn.RemoteAddr().String(), _dstConn.RemoteAddr().String(), isC2T), false, false)
 
-		if r := recover(); r != nil {
+		if r := recover(); nil != r {
 			global.ERManager.ErrorTransmit("webserver", "warn", errors.Errorf("(transfermessages)send on closed channel: %+v", r), false, false)
 		}
 	}()
