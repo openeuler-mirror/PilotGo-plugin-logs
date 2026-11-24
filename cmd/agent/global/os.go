@@ -19,7 +19,7 @@ func InitOSName() {
 		ERManager.ErrorTransmit("global", "error", errors.Errorf("fail to init os name: %s", err.Error()), true, false)
 	}
 	OsName = strings.Split(contents, " ")[0]
-	if OsName != "openEuler" && OsName != "Kylin" {
+	if "openEuler" != OsName && OsName != "Kylin" {
 		ERManager.ErrorTransmit("global", "error", errors.Errorf("unsupport os version: %s", OsName), true, false)
 	}
 }
