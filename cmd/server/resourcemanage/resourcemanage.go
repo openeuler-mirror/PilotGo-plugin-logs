@@ -138,7 +138,7 @@ func (erm *ErrorReleaseManagement) ResourceRelease() {
 */
 func (erm *ErrorReleaseManagement) ErrorTransmit(_module, _severity string, _err error, _exit_after_print, _print_stack bool) {
 	defer func() {
-		if r := recover(); r != nil {
+		if r := recover(); nil != r {
 			logger.Error("(ErrorTransmit)send on closed channel: %+v", r)
 		}
 	}()
