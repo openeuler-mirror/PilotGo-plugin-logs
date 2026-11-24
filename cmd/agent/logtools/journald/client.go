@@ -104,7 +104,7 @@ OuterLoop:
 					}
 					return
 				}
-				if jclient.Active {
+				if jclient.Active == true {
 					global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("error while reading message(msgType: %d): %s, %s", msgType, err.Error(), jmsgBytes), false, false)
 					jclient.Close(true, false, false)
 				}
