@@ -348,7 +348,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to parse timestamp %s: %s", _raw_entry["__REALTIME_TIMESTAMP"].(string), err.Error()), false, true)
 			entry["timestamp"] = _raw_entry["__REALTIME_TIMESTAMP"].(string)[:13]
 		}
-		entry["timestamp"] = strconv.Itoa(int(timestamp_int64 / 1000))
+		entry["timestamp"] = strconv.Itoa(int((timestamp_int64 / 1000)))
 	}
 	if _raw_entry["PRIORITY"] != nil && _raw_entry["PRIORITY"].(string) != "" {
 		entry["level"] = _raw_entry["PRIORITY"].(string)
