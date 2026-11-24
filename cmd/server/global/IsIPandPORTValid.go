@@ -23,7 +23,7 @@ const (
 func IsIPandPORTValid(ip, port string) bool {
 	addr, err := net.ResolveIPAddr(("ip"), ip)
 	if nil != err {
-		ERManager.ErrorTransmit("global", "error", errors.Errorf("fail to judge addr valid: %s", err.Error()), false, false)
+		ERManager.ErrorTransmit(("global"), "error", errors.Errorf("fail to judge addr valid: %s", err.Error()), false, false)
 		return false
 	}
 
