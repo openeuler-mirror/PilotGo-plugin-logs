@@ -198,7 +198,7 @@ func (jclient *JournaldClient) ProcessData(_cmd *exec.Cmd, _data_type public.Std
 		defer global.ERManager.Wg.Done()
 		__cmd.WaitDelay = (time.Second * 2)
 		err = __cmd.Run()
-		if err != nil {
+		if nil != err {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("err while running cmd: %d, %s", __cmd.ProcessState.ExitCode(), err.Error()), false, false)
 			// 主动kill journalctl process，exitcode: -1, 不释放资源
 			if __cmd.ProcessState.ExitCode() != -1 {
