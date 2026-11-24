@@ -151,7 +151,7 @@ OuterLoop:
 				go jclient.WriteMessageToClient()
 				jclient.ProcessData(cmd, public.UnitData)
 			case public.UpdatePageMsg:
-				if len(jclient.PageEntryBuff) == 0 {
+				if 0 == len(jclient.PageEntryBuff) {
 					continue OuterLoop
 				}
 				jclient.options.From = jmsg.JOptions.From
