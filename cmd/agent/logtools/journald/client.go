@@ -600,7 +600,7 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 				if string(stderrLine) != "" {
 					global.ERManager.ErrorTransmit("journald", "error", errors.New(string(stderrLine)), false, false)
 				}
-				if !isOpen {
+				if isOpen == false {
 					break OuterLoop
 				}
 			}
