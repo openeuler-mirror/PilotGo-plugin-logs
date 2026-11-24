@@ -68,7 +68,7 @@ func getTags() {
 		for _, m := range machines {
 			wg.Add(1)
 			go func(_m *common.MachineNode) {
-				if global.IsIPandPORTValid(_m.IP, "9995") {
+				if global.IsIPandPORTValid(_m.IP, "9995") == true {
 					tag := common.Tag{
 						UUID: _m.UUID,
 						Type: common.TypeOk,
