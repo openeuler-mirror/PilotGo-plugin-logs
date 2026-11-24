@@ -66,7 +66,7 @@ func main() {
 }
 
 func Close() {
-	if proxy.WebsocketProxyManager != nil {
+	if nil != proxy.WebsocketProxyManager {
 		proxy.WebsocketProxyManager.CloseAll()
 	}
 }
