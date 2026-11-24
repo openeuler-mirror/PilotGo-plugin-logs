@@ -282,7 +282,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 
 			if isC2T == true {
 				jmsg := &public.JMessage{}
-				if err := json.Unmarshal(message, jmsg); message != nil && err != nil {
+				if err := json.Unmarshal(message, jmsg); (message != nil) && err != nil {
 					global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("error while unmarshalling json options: %s, jmsg: %+v", err.Error(), string(message)), false, true)
 					w.Close(true, false, false)
 					return
