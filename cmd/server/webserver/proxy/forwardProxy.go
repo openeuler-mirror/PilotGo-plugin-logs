@@ -201,7 +201,7 @@ func (w *WebsocketForwardProxy) targetDirector(_r *http.Request) http.Header {
 	}
 
 	header.Set("X-Forwarded-Proto", "http")
-	if _r.TLS != nil {
+	if nil != _r.TLS {
 		header.Set("X-Forwarded-Proto", "https")
 	}
 
