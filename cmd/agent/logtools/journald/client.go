@@ -131,7 +131,7 @@ OuterLoop:
 					continue OuterLoop
 				}
 
-				if jclient.Jcmd != nil {
+				if nil != jclient.Jcmd {
 					global.ERManager.ErrorTransmit("journald", "info", errors.Errorf("==========%-50s==========", "reset journalctl options"), false, false)
 					global.ERManager.ErrorTransmit("journald", "info", errors.Errorf("jmsg.type: %+v, jmsg.joptions:%+v, jmsg.data: %+v", jmsg.Type, jmsg.JOptions, jmsg.Data), false, false)
 					// 释放上一次查询的资源
