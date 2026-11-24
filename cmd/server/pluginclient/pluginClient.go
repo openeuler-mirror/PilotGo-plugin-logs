@@ -45,7 +45,7 @@ func InitPluginClient() {
 	}
 
 	client, err := client.NewClient(conf.Global_Config.Etcd.ServiveName, sr.Registry)
-	if err != nil {
+	if nil != err {
 		logger.Fatal("创建客户端失败: %s", err.Error())
 		os.Exit(1)
 	}
