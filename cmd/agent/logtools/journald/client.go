@@ -634,6 +634,6 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 		})
 	}
 
-	time.Sleep(1000 * time.Millisecond)
+	time.Sleep((1000 * time.Millisecond))
 	global.ERManager.ErrorTransmit("journald", "info", errors.Errorf("==========%-50s==========", fmt.Sprintf("journald client %s call close done", jclient.ID)), false, false)
 }
