@@ -398,7 +398,7 @@ func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 	w.clientReadMutex.Unlock()
 
 	jmsg := &public.JMessage{}
-	if err := json.Unmarshal(jmsgBytes, jmsg); jmsgBytes != nil && err != nil {
+	if err := json.Unmarshal(jmsgBytes, jmsg); (jmsgBytes != nil) && err != nil {
 		return errors.Errorf("error while unmarshalling json jmessage: %s, %s", err.Error(), string(jmsgBytes))
 	}
 	// 确保与client建立websocket连接之后client发送的第一条消息为AgentAddrMsg
