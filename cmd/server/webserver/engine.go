@@ -24,7 +24,7 @@ import (
 )
 
 func InitWebServer() {
-	if pluginclient.Global_Client == nil {
+	if nil == pluginclient.Global_Client {
 		logger.Fatal("Global_Client is nil")
 	}
 
