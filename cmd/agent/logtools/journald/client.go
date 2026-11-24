@@ -263,7 +263,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 							}
 						}
 
-						page_entries := make([]map[string]interface{}, 0)
+						page_entries := []map[string]interface{}{}
 						for _, entry_json := range raw_page_entries {
 							if len(entry_json) == 0 {
 								continue
