@@ -366,7 +366,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 			}
 		// TODO: 暂时无法提供syslog日志
 		case "syslog", "kernel", "audit":
-			if _raw_entry["SYSLOG_IDENTIFIER"] != nil {
+			if nil != _raw_entry["SYSLOG_IDENTIFIER"] {
 				entry["targetname"] = _raw_entry["SYSLOG_IDENTIFIER"].(string)
 			}
 		}
