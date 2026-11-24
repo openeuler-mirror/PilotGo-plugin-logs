@@ -197,7 +197,7 @@ func (w *WebsocketForwardProxy) targetDirector(_r *http.Request) http.Header {
 		if prior, ok := _r.Header["X-Forwarded-For"]; ok == true {
 			clientIP = (strings.Join(prior, ", ") + ", ") + clientIP
 		}
-		header.Set("X-Forwarded-For", clientIP+":"+clientPort)
+		header.Set("X-Forwarded-For", (clientIP+":")+clientPort)
 	}
 
 	header.Set("X-Forwarded-Proto", "http")
