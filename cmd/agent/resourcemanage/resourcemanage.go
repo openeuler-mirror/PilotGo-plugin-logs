@@ -102,7 +102,7 @@ func (erm *ErrorReleaseManagement) errorFactory() {
 					erm.output(_terror)
 				} else if _terror.PrintStack && _terror.ExitAfterPrint == false {
 					logger.ErrorStack(erm.errorStackMsg(_terror.Module), _terror.Err)
-				} else if !_terror.PrintStack && _terror.ExitAfterPrint {
+				} else if _terror.PrintStack == false && _terror.ExitAfterPrint {
 					erm.output(_terror)
 					_terror.Cancel()
 				} else if _terror.PrintStack && _terror.ExitAfterPrint {
