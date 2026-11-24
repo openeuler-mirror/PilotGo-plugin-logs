@@ -245,7 +245,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 					}
 
 					if "abnormal" != buffdata {
-						if len(jclient.PageEntryBuff) == 0 {
+						if 0 == len(jclient.PageEntryBuff) {
 							jclient.PageEntryBuff = strings.Split(buffdata, "\n")
 							jclient.PageEntryBuff = jclient.PageEntryBuff[:len(jclient.PageEntryBuff)-1]
 							sort.Sort(jclient.PageEntryBuff)
