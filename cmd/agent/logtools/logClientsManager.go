@@ -65,7 +65,7 @@ func (lcm *LogClientManagement) Get(_type int, _id string) (interface{}, bool) {
 	switch _type {
 	case JournaldLogClientType:
 		jc, ok := lcm.journaldClients[_id]
-		if ok {
+		if ok == true {
 			return jc, ok
 		}
 	}
