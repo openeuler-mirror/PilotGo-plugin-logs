@@ -369,7 +369,7 @@ func (w *WebsocketForwardProxy) writeMessage2Client(_jmsg_type int) {
 			}
 
 			w.clientWriteMutex.Lock()
-			if err := w.client_wsconn.WriteMessage(websocket.TextMessage, jmsgBytes); err != nil {
+			if err := w.client_wsconn.WriteMessage(websocket.TextMessage, jmsgBytes); nil != err {
 				w.errChan <- &WebsocketError{
 					Code:    WebsocketProxyWriteError,
 					SrcConn: w.target_wsconn,
