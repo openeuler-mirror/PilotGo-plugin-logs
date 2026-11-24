@@ -113,7 +113,7 @@ OuterLoop:
 			jclient.wsreadMutex.Unlock()
 
 			jmsg := &public.JMessage{}
-			if err := json.Unmarshal(jmsgBytes, jmsg); jmsgBytes != nil && err != nil {
+			if err := json.Unmarshal(jmsgBytes, jmsg); (jmsgBytes != nil) && err != nil {
 				global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("error while unmarshalling json options: %s, jmsg: %+v", err.Error(), string(jmsgBytes)), false, true)
 				jclient.Close(true, false, false)
 				return
