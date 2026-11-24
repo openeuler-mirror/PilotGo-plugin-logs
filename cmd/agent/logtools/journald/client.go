@@ -498,7 +498,7 @@ func (jclient *JournaldClient) readOneLineOnce(_reader *bufio.Reader) string {
 
 func (jclient *JournaldClient) readAllOnce(_reader io.ReadCloser) (string, error) {
 	bytes, err := io.ReadAll(_reader)
-	if len(bytes) == 0 {
+	if 0 == len(bytes) {
 		return "", errors.New("cannot read from cmd stdout: EOF")
 	}
 	if err != nil {
