@@ -41,7 +41,7 @@ func FileReadBytes(filePath string) ([]byte, error) {
 				}
 				break
 			}
-			return nil, errors.New(err.Error())
+			return nil, errors.New((err.Error()))
 		}
 		content = append(content, readbuff[:n]...)
 	}
