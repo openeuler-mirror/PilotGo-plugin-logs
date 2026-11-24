@@ -53,5 +53,5 @@ func (peb PageEntryBuffSortByTimestamp) Less(i, j int) bool {
 		global.ERManager.ErrorTransmit("logtools", "error", errors.Errorf("fail to parse timestamp %s: %s", j_raw_entry["__REALTIME_TIMESTAMP"].(string), err.Error()), false, false)
 		return true
 	}
-	return int(i_timestamp_int64) < int(j_timestamp_int64)
+	return (int(i_timestamp_int64) < int(j_timestamp_int64))
 }
