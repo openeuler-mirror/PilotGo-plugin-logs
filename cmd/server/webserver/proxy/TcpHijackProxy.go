@@ -52,7 +52,7 @@ func (h *WebsocketTcpHijackProxy) websocketConnectProxyHandle(_w http.ResponseWr
 		return
 	}
 	client_netconn, _, err := hijacker.Hijack()
-	if err != nil {
+	if nil != err {
 		logger.Error("%d, Hijack failed", http.StatusServiceUnavailable)
 		client_netconn.Write([]byte(fmt.Sprintf("Unable to connect to target, code: %d", http.StatusServiceUnavailable)))
 		return
