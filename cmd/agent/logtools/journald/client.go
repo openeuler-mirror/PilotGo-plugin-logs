@@ -356,7 +356,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 	if len(_raw_entry["MESSAGE"].(string)) != 0 {
 		entry["message"] = _raw_entry["MESSAGE"].(string)
 	}
-	if _raw_entry["_TRANSPORT"].(string) != "" {
+	if len(_raw_entry["_TRANSPORT"].(string)) != 0 {
 		switch _raw_entry["_TRANSPORT"].(string) {
 		case "journal":
 			if _raw_entry["UNIT"] != nil {
