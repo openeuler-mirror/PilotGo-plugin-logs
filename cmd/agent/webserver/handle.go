@@ -34,7 +34,7 @@ func entryHandle(_w http.ResponseWriter, _r *http.Request) {
 		false, false)
 
 	conn, err := upgrader.Upgrade(_w, _r, nil)
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("Error while upgrading connection: %s", err.Error()), false, false)
 		_w.Write([]byte(fmt.Sprintf("Error while upgrading connection: %s", err.Error())))
 		return
