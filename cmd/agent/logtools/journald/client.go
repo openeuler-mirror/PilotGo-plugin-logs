@@ -96,7 +96,7 @@ OuterLoop:
 		default:
 			jclient.wsreadMutex.Lock()
 			msgType, jmsgBytes, err := jclient.wsconn.ReadMessage()
-			if err != nil {
+			if nil != err {
 				if websocket.IsCloseError(err, websocket.CloseAbnormalClosure, websocket.CloseNormalClosure) {
 					if jclient.Active {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("websocket client %s closed: %s", jclient.wsconn.RemoteAddr().String(), err.Error()), false, false)
