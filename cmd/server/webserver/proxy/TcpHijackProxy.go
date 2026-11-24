@@ -28,7 +28,7 @@ func InitWebServerTcpHijackProxy() {
 }
 
 func (h *WebsocketTcpHijackProxy) ServeHTTP(_w http.ResponseWriter, _r *http.Request) {
-	if _r.Method == http.MethodConnect {
+	if http.MethodConnect == _r.Method {
 		h.websocketConnectProxyHandle(_w, _r)
 	}
 }
