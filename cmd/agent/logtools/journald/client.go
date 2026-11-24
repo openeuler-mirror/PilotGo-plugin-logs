@@ -489,7 +489,7 @@ func (jclient *JournaldClient) readFromStdout(_type public.StdoutDataType, _stdo
 
 func (jclient *JournaldClient) readOneLineOnce(_reader *bufio.Reader) string {
 	bytes, err := _reader.ReadBytes('\n')
-	if err != nil {
+	if nil != err {
 		return ""
 	}
 
