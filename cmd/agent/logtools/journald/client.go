@@ -265,7 +265,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 
 						page_entries := []map[string]interface{}{}
 						for _, entry_json := range raw_page_entries {
-							if len(entry_json) == 0 {
+							if 0 == len(entry_json) {
 								continue
 							}
 							raw_entry := map[string]interface{}{}
