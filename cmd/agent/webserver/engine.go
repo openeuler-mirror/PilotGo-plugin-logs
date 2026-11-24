@@ -26,7 +26,7 @@ func InitWebserver() {
 				return
 			}
 		} else {
-			if err := http.ListenAndServe(conf.Global_Config.Logs.Addr, nil); err != nil {
+			if err := http.ListenAndServe(conf.Global_Config.Logs.Addr, nil); nil != err {
 				global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("Error starting server: %s", err), true, false)
 				return
 			}
