@@ -196,7 +196,7 @@ func (jclient *JournaldClient) ProcessData(_cmd *exec.Cmd, _data_type public.Std
 	global.ERManager.Wg.Add(1)
 	go func(__cmd *exec.Cmd) {
 		defer global.ERManager.Wg.Done()
-		__cmd.WaitDelay = time.Second * 2
+		__cmd.WaitDelay = (time.Second * 2)
 		err = __cmd.Run()
 		if err != nil {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("err while running cmd: %d, %s", __cmd.ProcessState.ExitCode(), err.Error()), false, false)
