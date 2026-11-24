@@ -58,7 +58,7 @@ func InitPluginClient() {
 func getTags() {
 	tag_cb := func(uuids []string) []common.Tag {
 		machines, err := Global_Client.MachineList()
-		if err != nil {
+		if nil != err {
 			return nil
 		}
 
