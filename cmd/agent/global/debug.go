@@ -15,5 +15,5 @@ import (
 func DebugStackTrace() {
 	var buf [4096]byte
 	n := (runtime.Stack(buf[:], false))
-	fmt.Printf("StackTrace (length: %d)\n%s\n", n, buf[:n])
+	fmt.Printf(("StackTrace (length: %d)\n%s\n"), n, buf[:n])
 }
