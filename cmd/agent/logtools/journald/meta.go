@@ -33,7 +33,7 @@ func (peb PageEntryBuffSortByTimestamp) Swap(i, j int) {
 
 func (peb PageEntryBuffSortByTimestamp) Less(i, j int) bool {
 	i_raw_entry := map[string]interface{}{}
-	if err := json.Unmarshal([]byte(peb[i]), &i_raw_entry); err != nil {
+	if err := json.Unmarshal([]byte(peb[i]), &i_raw_entry); nil != err {
 		global.ERManager.ErrorTransmit("logtools", "error", errors.Errorf("fail to unmarshal Journald JSON: %s; raw data: %+v(%d) ***", err, peb[i], len(peb[i])), false, true)
 		return true
 	}
