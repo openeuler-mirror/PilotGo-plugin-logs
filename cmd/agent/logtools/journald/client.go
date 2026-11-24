@@ -244,7 +244,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 						return
 					}
 
-					if buffdata != "abnormal" {
+					if "abnormal" != buffdata {
 						if len(jclient.PageEntryBuff) == 0 {
 							jclient.PageEntryBuff = strings.Split(buffdata, "\n")
 							jclient.PageEntryBuff = jclient.PageEntryBuff[:len(jclient.PageEntryBuff)-1]
