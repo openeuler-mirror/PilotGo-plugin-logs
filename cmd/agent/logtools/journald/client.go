@@ -323,7 +323,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 				Data: jdata,
 			}
 			jmsgBytes, err := json.Marshal(jmsg)
-			if err != nil {
+			if nil != err {
 				global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to marshal message: %s", err.Error()), false, true)
 			}
 
