@@ -51,7 +51,7 @@ func (wpm *WebsocketProxyManagement) heartbeatDetect() {
 			return
 		case <-time.After(global.HeartbeatPeriod):
 			for _id, _jc := range wpm.WebsocketProxyMap {
-				if !_jc.Active {
+				if _jc.Active == false {
 					global.ERManager.ErrorTransmit("webserver", "info", errors.Errorf("remove websocket proxy client: %s", _id), false, false)
 					wpm.Delete(_id)
 				}
