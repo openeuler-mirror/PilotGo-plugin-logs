@@ -387,7 +387,7 @@ func (w *WebsocketForwardProxy) writeMessage2Client(_jmsg_type int) {
 func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 	w.clientReadMutex.Lock()
 	_, jmsgBytes, err := w.client_wsconn.ReadMessage()
-	if err != nil {
+	if nil != err {
 		if websocket.IsCloseError(err, websocket.CloseAbnormalClosure, websocket.CloseNormalClosure) {
 			w.clientReadMutex.Unlock()
 			return errors.Errorf("error while reading message: %s", err.Error())
