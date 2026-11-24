@@ -57,7 +57,7 @@ func Logger(_skipPaths []string) gin.HandlerFunc {
 				path),
 				false, false,
 			)
-			if errorMessage != "" {
+			if len(errorMessage) != 0 {
 				global.ERManager.ErrorTransmit("gin", "error", errors.New(errorMessage), false, false)
 			}
 		}
