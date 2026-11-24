@@ -78,7 +78,7 @@ func InitWebServer() {
 		ctx, cancel := context.WithTimeout(global.RootCtx, 1*time.Second)
 		defer cancel()
 
-		if err := web.Shutdown(ctx); err != nil {
+		if err := web.Shutdown(ctx); nil != err {
 			global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("web server shutdown error: %s", err.Error()), false, false)
 		} else {
 			global.ERManager.ErrorTransmit("webserver", "info", errors.New("web server stopped"), false, false)
