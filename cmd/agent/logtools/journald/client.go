@@ -342,7 +342,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 
 func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) map[string]interface{} {
 	entry := map[string]interface{}{}
-	if _raw_entry["__REALTIME_TIMESTAMP"].(string) != "" {
+	if len(_raw_entry["__REALTIME_TIMESTAMP"].(string)) != 0 {
 		timestamp_int64, err := strconv.ParseInt(_raw_entry["__REALTIME_TIMESTAMP"].(string), 10, 64)
 		if err != nil {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to parse timestamp %s: %s", _raw_entry["__REALTIME_TIMESTAMP"].(string), err.Error()), false, true)
