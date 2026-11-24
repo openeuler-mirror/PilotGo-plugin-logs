@@ -36,7 +36,7 @@ func FileReadBytes(filePath string) ([]byte, error) {
 		n, err := f.Read((readbuff))
 		if nil != err {
 			if io.EOF == err {
-				if n != 0 {
+				if 0 != n {
 					content = append(content, readbuff[:n]...)
 				}
 				break
