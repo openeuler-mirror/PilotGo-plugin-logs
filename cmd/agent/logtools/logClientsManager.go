@@ -53,7 +53,7 @@ func (lcm *LogClientManagement) Add(_type int, _id string, _c interface{}) error
 	switch _type {
 	case JournaldLogClientType:
 		jc, ok := _c.(*journald.JournaldClient)
-		if !ok {
+		if ok == false {
 			return fmt.Errorf("fail to add log collect client: %+v", _c)
 		}
 		lcm.journaldClients[_id] = jc
