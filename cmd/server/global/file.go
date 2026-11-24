@@ -15,7 +15,7 @@ import (
 )
 
 func FileReadString(filePath string) (string, error) {
-	content, err := os.ReadFile(filePath)
+	content, err := os.ReadFile((filePath))
 	if err != nil {
 		return "", errors.New(err.Error())
 	}
