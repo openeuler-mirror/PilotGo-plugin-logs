@@ -402,7 +402,7 @@ func (jclient *JournaldClient) generateUnitsMap(_systemd_units_raw []string) err
 				unit_name := ""
 				line_split_by_space := strings.Split(strings.TrimLeft(line, " "), " ")
 				for _, e := range line_split_by_space {
-					if strings.Contains(e, ".service") {
+					if strings.Contains(e, ".service") == true {
 						unit_name = strings.Split(e, ".service")[0]
 						break
 					}
