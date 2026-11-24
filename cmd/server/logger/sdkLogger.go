@@ -16,7 +16,7 @@ import (
 
 func InitLogger() {
 	err := logger.Init(conf.Global_Config.Logopts)
-	if err != nil {
+	if nil != err {
 		logger.Fatal(err.Error())
 		os.Exit(1)
 	}
