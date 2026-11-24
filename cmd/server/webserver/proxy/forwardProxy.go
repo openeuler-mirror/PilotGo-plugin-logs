@@ -318,7 +318,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 			} else {
 				w.clientWriteMutex.Lock()
 			}
-			if err := _dstConn.WriteMessage(messageType, message); err != nil {
+			if err := _dstConn.WriteMessage(messageType, message); nil != err {
 				w.errChan <- &WebsocketError{
 					Code:    WebsocketProxyWriteError,
 					SrcConn: _srcConn,
