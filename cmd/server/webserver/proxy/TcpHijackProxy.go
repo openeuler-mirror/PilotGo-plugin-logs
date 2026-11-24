@@ -69,7 +69,7 @@ func (h *WebsocketTcpHijackProxy) TransferMessages(_srcConn, _destConn net.Conn,
 		buf := make([]byte, 4096)
 		n, err := _srcConn.Read(buf)
 		if nil != err {
-			if err == io.EOF {
+			if io.EOF == err {
 				continue
 			}
 			_err_ch <- err
