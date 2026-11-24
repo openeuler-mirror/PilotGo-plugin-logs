@@ -325,7 +325,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 					DstConn: _dstConn,
 					Text:    fmt.Sprintf("error while writing message(%v->%v): %s", _srcConn.RemoteAddr().String(), _dstConn.RemoteAddr().String(), err.Error()),
 				}
-				if isC2T {
+				if isC2T == true {
 					w.targetWriteMutex.Lock()
 				} else {
 					w.clientWriteMutex.Lock()
