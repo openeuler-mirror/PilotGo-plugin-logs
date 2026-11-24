@@ -428,7 +428,7 @@ func (w *WebsocketForwardProxy) Close(_close_A, _close_C, _close_T bool) {
 	*/
 	w.CancelFunc()
 
-	if _close_A {
+	if _close_A == true {
 		w.once.Do(func() {
 			if w.client_wsconn != nil {
 				w.clientWriteMutex.Lock()
