@@ -549,7 +549,7 @@ func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *
 	if len(_options.Severity) != 0 {
 		_initOptions = append(_initOptions, "--priority", _options.Severity)
 	}
-	if _options.Transport != "" {
+	if len(_options.Transport) != 0 {
 		_initOptions = append(_initOptions, fmt.Sprintf("_TRANSPORT=%s", _options.Transport))
 	}
 	if _options.User != "" {
