@@ -77,7 +77,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 }
 
 func GetIpListHandle(_ctx *gin.Context) {
-	if pluginclient.Global_Client == nil {
+	if nil == pluginclient.Global_Client {
 		err := errors.New("Global_Client is nil")
 		response.Fail(_ctx, nil, err.Error())
 		global.ERManager.ErrorTransmit("webserver", "error", err, true, false)
