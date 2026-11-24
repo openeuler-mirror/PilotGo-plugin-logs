@@ -291,7 +291,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 				case public.AgentAddrMsg:
 					w.Close(false, false, true)
 					ishttp, err := httputils.ServerIsHttp("http://" + jmsg.Data.(string))
-					if err != nil {
+					if nil != err {
 						w.writeMessage2Client(public.DialFailedMsg)
 						global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to detect remote http/https: %s", err.Error()), false, true)
 						w.Close(true, false, false)
