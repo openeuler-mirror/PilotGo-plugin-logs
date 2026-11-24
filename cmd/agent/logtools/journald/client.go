@@ -157,7 +157,7 @@ OuterLoop:
 				jclient.options.From = jmsg.JOptions.From
 				jclient.options.Size = jmsg.JOptions.Size
 				start_index, end_index := jclient.options.From, jclient.options.From+jclient.options.Size
-				if len(jclient.PageEntryBuff) <= end_index {
+				if end_index >= len(jclient.PageEntryBuff) {
 					end_index = len(jclient.PageEntryBuff)
 				}
 				if len(jclient.PageEntryBuff) <= start_index {
