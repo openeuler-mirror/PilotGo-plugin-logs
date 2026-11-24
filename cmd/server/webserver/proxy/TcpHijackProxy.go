@@ -77,7 +77,7 @@ func (h *WebsocketTcpHijackProxy) TransferMessages(_srcConn, _destConn net.Conn,
 		}
 		if 0 < n {
 			_, err = _destConn.Write(buf[:n])
-			if err != nil {
+			if nil != err {
 				_err_ch <- err
 				return
 			}
