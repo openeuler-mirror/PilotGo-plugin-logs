@@ -332,7 +332,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 			}
 
 			jclient.wswriteMutex.Lock()
-			if err := jclient.wsconn.WriteMessage(websocket.TextMessage, jmsgBytes); err != nil {
+			if err := jclient.wsconn.WriteMessage(websocket.TextMessage, jmsgBytes); nil != err {
 				global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("error while writing message to ws client: %s", err.Error()), false, true)
 			}
 			jclient.wswriteMutex.Unlock()
