@@ -143,7 +143,7 @@ func (erm *ErrorReleaseManagement) ErrorTransmit(_module, _severity string, _err
 		}
 	}()
 
-	if _exit_after_print {
+	if _exit_after_print == true {
 		ctx, cancel := context.WithCancel(erm.cancelCtx)
 		erm.ErrChan <- &FinalError{
 			Err:            _err,
