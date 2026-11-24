@@ -31,7 +31,7 @@ type ServerConfig struct {
 }
 
 func ConfigFile() string {
-	configfilepath := path.Join(config_dir, config_type)
+	configfilepath := (path.Join(config_dir, config_type))
 
 	return configfilepath
 }
