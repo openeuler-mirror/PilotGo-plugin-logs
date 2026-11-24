@@ -443,7 +443,7 @@ func (jclient *JournaldClient) readFromStdout(_type public.StdoutDataType, _stdo
 				if jclient.options.Notail == true {
 					text, err := jclient.readAllOnce(_stdout)
 					if nil != err {
-						if strings.Contains(err.Error(), "EOF") {
+						if strings.Contains(err.Error(), "EOF") == true {
 							global.ERManager.ErrorTransmit("journald", "error", errors.Wrap(err, "jclient.readFromStdout() exit: "), false, false)
 							dataT.Data = "abnormal"
 							jclient.dataCh <- dataT
