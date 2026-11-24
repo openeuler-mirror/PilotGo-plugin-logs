@@ -27,7 +27,7 @@ var StaticFiles embed.FS
 
 func StaticRouter(router *gin.Engine) {
 	sf, err := fs.Sub(StaticFiles, "assets")
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("webserver", "warn", errors.New(err.Error()), false, false)
 		return
 	}
