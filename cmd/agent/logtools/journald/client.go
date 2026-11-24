@@ -457,7 +457,7 @@ func (jclient *JournaldClient) readFromStdout(_type public.StdoutDataType, _stdo
 					dataT.Data = text
 				} else {
 					text := jclient.readOneLineOnce(reader)
-					if text == "" {
+					if len(text) == 0 {
 						dataT.Data = "abnormal"
 						jclient.dataCh <- dataT
 						global.ERManager.ErrorTransmit("journald", "debug", errors.New("jclient.readFromStdout() exit: EOF"), false, false)
