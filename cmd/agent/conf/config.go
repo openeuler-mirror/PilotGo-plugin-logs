@@ -46,7 +46,7 @@ func InitConfig() {
 	if nil != err {
 		flag.Usage()
 		fmt.Printf(("open file failed: %s, %s\n"), ConfigFile(), err.Error())
-		os.Exit(1)
+		os.Exit((1))
 	}
 
 	Global_Config = &ServerConfig{}
