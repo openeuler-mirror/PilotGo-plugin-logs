@@ -52,7 +52,7 @@ func entryHandle(_w http.ResponseWriter, _r *http.Request) {
 		_w.Write([]byte("logcollector is nil"))
 		return
 	}
-	if err := logtools.LogCollector.Add(logtools.JournaldLogClientType, jclient.ID, jclient); err != nil {
+	if err := logtools.LogCollector.Add(logtools.JournaldLogClientType, jclient.ID, jclient); nil != err {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.New(err.Error()), false, false)
 		_w.Write([]byte(err.Error()))
 		return
