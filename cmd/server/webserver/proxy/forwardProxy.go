@@ -408,7 +408,7 @@ func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 
 	target_addr := jmsg.Data.(string)
 	ishttp, err := httputils.ServerIsHttp("http://" + target_addr)
-	if err != nil {
+	if nil != err {
 		w.writeMessage2Client(public.DialFailedMsg)
 		return errors.Errorf("fail to detect remote http/https: %s", err.Error())
 	}
