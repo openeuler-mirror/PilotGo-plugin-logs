@@ -350,7 +350,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 		}
 		entry["timestamp"] = strconv.Itoa(int((timestamp_int64 / 1000)))
 	}
-	if _raw_entry["PRIORITY"] != nil && _raw_entry["PRIORITY"].(string) != "" {
+	if _raw_entry["PRIORITY"] != nil && len(_raw_entry["PRIORITY"].(string)) != 0 {
 		entry["level"] = _raw_entry["PRIORITY"].(string)
 	}
 	if _raw_entry["MESSAGE"].(string) != "" {
