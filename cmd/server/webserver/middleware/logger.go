@@ -41,7 +41,7 @@ func Logger(_skipPaths []string) gin.HandlerFunc {
 			clientIP := c.ClientIP()
 			errorMessage := c.Errors.ByType(gin.ErrorTypePrivate).String()
 
-			if raw != "" {
+			if len(raw) != 0 {
 				path = path + "?" + raw
 			}
 
