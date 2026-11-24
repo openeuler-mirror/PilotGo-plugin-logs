@@ -160,7 +160,7 @@ func (w *WebsocketForwardProxy) ServeHTTP(_w http.ResponseWriter, _r *http.Reque
 func (w *WebsocketForwardProxy) dialTarget(_r *http.Request) error {
 	w.CancelCtx, w.CancelFunc = context.WithCancel(WebsocketProxyCtx)
 	w.target_wsconn, _, err = w.Dialer.Dial(w.targetURL, w.targetDirector(_r))
-	if err != nil {
+	if nil != err {
 		return errors.Errorf("dial to target WebSocket failed: %s", err.Error())
 	}
 
