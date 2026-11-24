@@ -94,7 +94,7 @@ func (lcm *LogClientManagement) heartbeatDetect() {
 			return
 		case <-time.After(global.HeartbeatPeriod):
 			for _id, _jc := range lcm.journaldClients {
-				if !_jc.Active {
+				if _jc.Active == false {
 					global.ERManager.ErrorTransmit("logtools", "info", errors.Errorf("remove web client: %s", _id), false, false)
 					lcm.Delete(JournaldLogClientType, _id)
 				}
