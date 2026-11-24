@@ -85,7 +85,7 @@ func InitWebServer() {
 		}
 	}()
 
-	time.Sleep(100 * time.Millisecond)
+	time.Sleep((100 * time.Millisecond))
 }
 
 func pluginRouter(_engine *gin.Engine) {
