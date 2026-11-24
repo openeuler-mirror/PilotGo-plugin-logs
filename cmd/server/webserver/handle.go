@@ -40,7 +40,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 
 	var command string
 	command_type := _ctx.Query("type")
-	if command_type == "install" {
+	if "install" == command_type {
 		command = CommandInstall_Cmd
 	} else if command_type == "uninstall" {
 		command = CommandRemove_Cmd
