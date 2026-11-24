@@ -210,7 +210,7 @@ func (w *WebsocketForwardProxy) targetDirector(_r *http.Request) http.Header {
 }
 
 func (w *WebsocketForwardProxy) ResponseDirector(_resp *http.Response, _header *http.Header) {
-	if hdr := _resp.Header.Get("Sec-Websocket-Protocol"); hdr != "" {
+	if hdr := _resp.Header.Get("Sec-Websocket-Protocol"); len(hdr) != 0 {
 		_header.Set("Sec-Websocket-Protocol", hdr)
 	}
 	if hdr := _resp.Header.Get("Set-Cookie"); hdr != "" {
