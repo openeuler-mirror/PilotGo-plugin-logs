@@ -24,7 +24,7 @@ func StaticRouter(router *gin.Engine) {
 
 	// 解决页面刷新404的问题
 	router.NoRoute(func(c *gin.Context) {
-		if !strings.HasPrefix(c.Request.RequestURI, "/plugin/logs/api") {
+		if strings.HasPrefix(c.Request.RequestURI, "/plugin/logs/api") == false {
 			c.File("../../web/dist/index.html")
 			return
 		}
