@@ -288,7 +288,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 					// 实时查询
 					raw_entry := map[string]interface{}{}
 					jsondata, ok := data.Data.(string)
-					if !ok {
+					if ok == false {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to assert follow mode json to string: %+v(%T)", data.Data, data.Data), false, true)
 						jclient.Close(true, true, false)
 						return
