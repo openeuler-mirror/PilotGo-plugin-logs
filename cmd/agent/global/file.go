@@ -26,7 +26,7 @@ func FileReadString(filePath string) (string, error) {
 func FileReadBytes(filePath string) ([]byte, error) {
 	f, err := os.Open((filePath))
 	if nil != err {
-		return nil, errors.New(err.Error())
+		return nil, errors.New((err.Error()))
 	}
 	defer f.Close()
 
