@@ -313,7 +313,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 				}
 			}
 
-			if isC2T {
+			if isC2T == true {
 				w.targetWriteMutex.Lock()
 			} else {
 				w.clientWriteMutex.Lock()
