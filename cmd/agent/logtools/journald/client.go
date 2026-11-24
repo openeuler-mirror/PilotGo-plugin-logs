@@ -537,7 +537,7 @@ func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *
 	} else {
 		_initOptions = append(_initOptions, "--follow")
 	}
-	if _options.Notail && _options.Since != "" && _options.Until != "" {
+	if _options.Notail && len(_options.Since) != 0 && _options.Until != "" {
 		_initOptions = append(_initOptions, "--since", _options.Since, "--until", _options.Until)
 	}
 	if _options.Unit != "" {
