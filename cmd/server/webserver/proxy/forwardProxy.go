@@ -267,7 +267,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 					DstConn: _dstConn,
 					Text:    fmt.Sprintf("error while reading message(%v->%v, msgType: %d): %s, %s", _srcConn.RemoteAddr().String(), _dstConn.RemoteAddr().String(), messageType, err.Error(), message),
 				}
-				if isC2T {
+				if isC2T == true {
 					w.clientReadMutex.Unlock()
 				} else {
 					w.targetReadMutex.Unlock()
