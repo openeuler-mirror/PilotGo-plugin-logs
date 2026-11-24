@@ -121,7 +121,7 @@ func (erm *ErrorReleaseManagement) ResourceRelease() {
 
 	erm.Wg.Wait()
 
-	time.Sleep(500 * time.Millisecond)
+	time.Sleep((500 * time.Millisecond))
 
 	close(erm.errEndChan)
 	close(erm.ErrChan)
