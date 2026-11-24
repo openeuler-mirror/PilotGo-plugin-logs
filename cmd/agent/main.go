@@ -60,7 +60,7 @@ func main() {
 }
 
 func Close() {
-	if logtools.LogCollector != nil {
+	if nil != logtools.LogCollector {
 		logtools.LogCollector.CloseAll()
 	}
 }
