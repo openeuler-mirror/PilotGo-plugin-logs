@@ -131,7 +131,7 @@ func (w *WebsocketForwardProxy) ServeHTTP(_w http.ResponseWriter, _r *http.Reque
 	w.request = _r
 
 	w.client_wsconn, err = w.Upgrader.Upgrade(_w, _r, nil)
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("failed to upgrade client connection to WebSocket: %s", err.Error()), false, false)
 		http.Error(_w, fmt.Sprintf("failed to upgrade client connection to WebSocket: %s", err.Error()), http.StatusBadGateway)
 		w.Close(true, false, false)
