@@ -15,7 +15,7 @@ import (
 
 func InitOSName() {
 	contents, err := FileReadString("/etc/system-release")
-	if err != nil {
+	if nil != err {
 		ERManager.ErrorTransmit("global", "error", errors.Errorf("fail to init os name: %s", err.Error()), true, false)
 	}
 	OsName = strings.Split(contents, " ")[0]
