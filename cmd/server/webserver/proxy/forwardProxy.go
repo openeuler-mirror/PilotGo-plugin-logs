@@ -176,7 +176,7 @@ func (w *WebsocketForwardProxy) processError() {
 			global.ERManager.ErrorTransmit("webserver", "info", errors.New("processError done"), false, false)
 			return
 		case err := <-w.errChan:
-			if err == nil {
+			if nil == err {
 				continue
 			}
 			global.ERManager.ErrorTransmit("webserver", "error", errors.New(err.Error()), false, false)
