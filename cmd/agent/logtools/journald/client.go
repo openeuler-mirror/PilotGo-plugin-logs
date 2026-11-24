@@ -307,7 +307,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 			// 服务单元查询
 			case public.UnitData:
 				jdata.Type = public.UnitData
-				if data.Data.(string) != "abnormal" {
+				if "abnormal" != data.Data.(string) {
 					systemd_units_raw := strings.Split(data.Data.(string), "\n")
 					if err := jclient.generateUnitsMap(systemd_units_raw); err != nil {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Wrap(err, " "), false, true)
