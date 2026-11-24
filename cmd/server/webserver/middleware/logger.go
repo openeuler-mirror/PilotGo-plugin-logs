@@ -18,7 +18,7 @@ import (
 func Logger(_skipPaths []string) gin.HandlerFunc {
 	var skip map[string]struct{}
 
-	if len(_skipPaths) > 0 {
+	if len(_skipPaths) >= 1 {
 		skip = make(map[string]struct{}, len(_skipPaths))
 
 		for _, path := range _skipPaths {
