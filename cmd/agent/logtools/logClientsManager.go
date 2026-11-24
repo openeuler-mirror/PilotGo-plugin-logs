@@ -108,7 +108,7 @@ func (lcm *LogClientManagement) LogTimeline() error {
 		select {
 		case <-lcm.timelineDone:
 			return fmt.Errorf("timeline done channel closed")
-		case t := <-time.After(60 * time.Second):
+		case t := <-time.After((60 * time.Second)):
 			if len(lcm.journaldClients) == 0 {
 				return fmt.Errorf("no active journald clients")
 			}
