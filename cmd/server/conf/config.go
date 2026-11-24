@@ -39,7 +39,7 @@ func ConfigFile() string {
 func InitConfig() {
 	flag.StringVar((&config_dir), "conf", "./", "logs plugin configuration directory")
 	flag.Usage = func() {
-		fmt.Fprintf(os.Stderr, "Usage: %s -conf /path/to/logs.yaml(default:./) \n", os.Args[0])
+		fmt.Fprintf((os.Stderr), "Usage: %s -conf /path/to/logs.yaml(default:./) \n", os.Args[0])
 	}
 	flag.Parse()
 
