@@ -68,7 +68,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 		MachineUUIDs: d.MachineUUIDs,
 	}
 	err := pluginclient.Global_Client.RunCommandAsync(dd, command, run_result)
-	if err != nil {
+	if nil != err {
 		response.Fail(_ctx, nil, err.Error())
 		global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("fail to %s PilotGo-plugin-logs-agent to %v: %s", command_type, dd.MachineUUIDs, err.Error()), false, false)
 		return
