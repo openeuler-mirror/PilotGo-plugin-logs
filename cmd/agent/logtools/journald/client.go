@@ -160,7 +160,7 @@ OuterLoop:
 				if end_index >= len(jclient.PageEntryBuff) {
 					end_index = len(jclient.PageEntryBuff)
 				}
-				if len(jclient.PageEntryBuff) <= start_index {
+				if start_index >= len(jclient.PageEntryBuff) {
 					start_index = len(jclient.PageEntryBuff)
 				}
 
