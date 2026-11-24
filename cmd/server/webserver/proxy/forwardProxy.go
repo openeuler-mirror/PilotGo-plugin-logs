@@ -415,7 +415,7 @@ func (w *WebsocketForwardProxy) readMessageAgentAddr() error {
 	if ishttp == true {
 		w.targetURL = fmt.Sprintf("ws://%s/ws/entry", target_addr)
 	}
-	if !ishttp {
+	if ishttp == false {
 		w.targetURL = fmt.Sprintf("wss://%s/ws/entry", target_addr)
 	}
 	return nil
