@@ -359,7 +359,7 @@ func (w *WebsocketForwardProxy) writeMessage2Client(_jmsg_type int) {
 		default:
 			jmsg := &public.JMessage{Type: _jmsg_type}
 			jmsgBytes, err := json.Marshal(jmsg)
-			if err != nil {
+			if nil != err {
 				w.errChan <- &WebsocketError{
 					Code:       WebsocketProxySingleError,
 					SingleConn: w.target_wsconn,
