@@ -377,7 +377,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 func (jclient *JournaldClient) generateUnitsMap(_systemd_units_raw []string) error {
 	user_units := []string{}
 	user_, err := user.Lookup("root")
-	if err != nil {
+	if nil != err {
 		return errors.Errorf("fail to get user: %s", err)
 	}
 	user_units = append(user_units, fmt.Sprintf("%v:%v", user_.Username, user_.Uid))
