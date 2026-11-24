@@ -327,7 +327,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 				global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to marshal message: %s", err.Error()), false, true)
 			}
 
-			if jclient.wsconn == nil {
+			if nil == jclient.wsconn {
 				break
 			}
 
