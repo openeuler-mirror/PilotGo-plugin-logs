@@ -576,7 +576,7 @@ _printstderr: 因journalctl command执行异常而调用releasesource，且打�
 func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) {
 	global.ERManager.ErrorTransmit("journald", "info", errors.Errorf("==========%-50s==========", fmt.Sprintf("journald client %s call close", jclient.ID)), false, false)
 
-	if _closeconn && jclient.wsconn != nil {
+	if _closeconn && (jclient.wsconn != nil) {
 		jclient.Active = false
 		jclient.wswriteMutex.Lock()
 		if err := jclient.wsconn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); err != nil {
