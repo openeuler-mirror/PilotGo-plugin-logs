@@ -92,7 +92,7 @@ func GetIpListHandle(_ctx *gin.Context) {
 	// }
 
 	machine_list, err := pluginclient.Global_Client.MachineList()
-	if err != nil {
+	if nil != err {
 		err = errors.New(err.Error())
 		response.Fail(_ctx, nil, err.Error())
 		global.ERManager.ErrorTransmit("agentmanager", "error", err, false, false)
