@@ -245,7 +245,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 			}
 			messageType, message, err := _srcConn.ReadMessage()
 			if nil != err {
-				if websocket.IsCloseError(err, websocket.CloseAbnormalClosure, websocket.CloseNormalClosure) {
+				if websocket.IsCloseError(err, websocket.CloseAbnormalClosure, websocket.CloseNormalClosure) == true {
 					w.errChan <- &WebsocketError{
 						Code:    WebsocketProxyReadError,
 						SrcConn: _srcConn,
