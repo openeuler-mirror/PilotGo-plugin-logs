@@ -269,7 +269,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 								continue
 							}
 							raw_entry := map[string]interface{}{}
-							if err := json.Unmarshal([]byte(entry_json), &raw_entry); err != nil {
+							if err := json.Unmarshal([]byte(entry_json), &raw_entry); nil != err {
 								global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to unmarshal Journald JSON: %s; raw data: %+v(%d)", err, entry_json, len(entry_json)), false, true)
 								jclient.Close(true, true, false)
 								return
