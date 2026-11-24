@@ -36,7 +36,7 @@ func (h *WebsocketTcpHijackProxy) ServeHTTP(_w http.ResponseWriter, _r *http.Req
 // websocket代理：通过劫持客户端tcp连接及与目标服务器建立tcp连接的方式转发
 func (h *WebsocketTcpHijackProxy) websocketConnectProxyHandle(_w http.ResponseWriter, _r *http.Request) {
 	target_netconn, err := net.Dial("tcp", _r.Host)
-	if err != nil {
+	if nil != err {
 		logger.Error("%d, Unable to connect to target", http.StatusServiceUnavailable)
 		http.Error(_w, "Unable to connect to target", http.StatusServiceUnavailable)
 		return
