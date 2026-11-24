@@ -432,7 +432,7 @@ func (w *WebsocketForwardProxy) Close(_close_A, _close_C, _close_T bool) {
 		w.once.Do(func() {
 			if nil != w.client_wsconn {
 				w.clientWriteMutex.Lock()
-				if err := w.client_wsconn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, w.client_closemsg)); err != nil {
+				if err := w.client_wsconn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, w.client_closemsg)); nil != err {
 					global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("write close message to client_wsconn error: %s", err.Error()), false, false)
 				}
 				w.clientWriteMutex.Unlock()
