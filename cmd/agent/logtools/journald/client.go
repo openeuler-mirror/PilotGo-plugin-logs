@@ -250,7 +250,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 							jclient.PageEntryBuff = jclient.PageEntryBuff[:len(jclient.PageEntryBuff)-1]
 							sort.Sort(jclient.PageEntryBuff)
 							start_index, end_index := jclient.options.From, jclient.options.Size
-							if len(jclient.PageEntryBuff) <= jclient.options.Size {
+							if jclient.options.Size >= len(jclient.PageEntryBuff) {
 								end_index = len(jclient.PageEntryBuff)
 							}
 							raw_page_entries = jclient.PageEntryBuff[start_index:end_index]
