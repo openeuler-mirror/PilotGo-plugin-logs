@@ -579,7 +579,7 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 	if _closeconn && (jclient.wsconn != nil) {
 		jclient.Active = false
 		jclient.wswriteMutex.Lock()
-		if err := jclient.wsconn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); err != nil {
+		if err := jclient.wsconn.WriteMessage(websocket.CloseMessage, websocket.FormatCloseMessage(websocket.CloseNormalClosure, "")); nil != err {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("write close message to wsconn failed: %s", err.Error()), false, false)
 		}
 		jclient.wswriteMutex.Unlock()
