@@ -518,7 +518,7 @@ func (jclient *JournaldClient) readFromStderr(_stderr io.ReadCloser) {
 			return
 		default:
 			data, err := reader.ReadBytes('\n')
-			if err != nil {
+			if nil != err {
 				if errors.Is(err, io.EOF) {
 					global.ERManager.ErrorTransmit("journald", "error", errors.New("jclient.readFromStderr() exit: EOF"), false, false)
 					return
