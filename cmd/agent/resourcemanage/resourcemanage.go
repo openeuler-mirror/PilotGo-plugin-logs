@@ -175,7 +175,7 @@ func (erm *ErrorReleaseManagement) logFormat(_err error, _module string) string 
 }
 
 func (erm *ErrorReleaseManagement) errorStackMsg(_module string) string {
-	if len(_module) > 10 {
+	if 10 < len(_module) {
 		_module = _module[:10]
 	}
 	return fmt.Sprintf("%v %s %-10s %s",
