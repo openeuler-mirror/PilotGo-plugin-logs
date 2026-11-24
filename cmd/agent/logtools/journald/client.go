@@ -627,7 +627,7 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 
 	jclient.closeWriteMsgCh <- struct{}{}
 
-	if _closechan {
+	if _closechan == true {
 		jclient.once.Do(func() {
 			close(jclient.dataCh)
 			close(jclient.errCh)
