@@ -543,7 +543,7 @@ func (jclient *JournaldClient) assembleOptions(_initOptions []string, _options *
 	if len(_options.Unit) != 0 {
 		_initOptions = append(_initOptions, "--unit", _options.Unit)
 	}
-	if _options.Identifier != "" {
+	if len(_options.Identifier) != 0 {
 		_initOptions = append(_initOptions, "--identifier", _options.Identifier)
 	}
 	if _options.Severity != "" {
