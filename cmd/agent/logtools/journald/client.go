@@ -238,7 +238,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 					var ok bool
 
 					buffdata, ok := data.Data.(string)
-					if !ok {
+					if ok == false {
 						global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to assert page enties json to string: %+v(%T)", data.Data, data.Data), false, true)
 						jclient.Close(true, true, false)
 						return
