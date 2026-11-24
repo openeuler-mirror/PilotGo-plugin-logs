@@ -32,7 +32,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 	d := &struct {
 		MachineUUIDs []string `json:"uuids"`
 	}{}
-	if err := _ctx.ShouldBind(d); err != nil {
+	if err := _ctx.ShouldBind(d); nil != err {
 		response.Fail(_ctx, nil, "parameter error")
 		global.ERManager.ErrorTransmit("webserver", "error", errors.Errorf("fail to bind batch param: %s", err.Error()), false, false)
 		return
