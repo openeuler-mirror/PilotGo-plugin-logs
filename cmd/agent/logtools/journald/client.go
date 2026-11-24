@@ -293,7 +293,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 						jclient.Close(true, true, false)
 						return
 					}
-					if jsondata != "abnormal" {
+					if "abnormal" != jsondata {
 						if err := json.Unmarshal([]byte(jsondata), &raw_entry); err != nil {
 							global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("fail to unmarshal Journald JSON: %s; raw data: %s(%d)", err, data.Data.(string), len(data.Data.(string))), false, true)
 							jclient.Close(true, true, false)
