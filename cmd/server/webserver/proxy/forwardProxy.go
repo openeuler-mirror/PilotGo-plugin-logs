@@ -254,7 +254,7 @@ func (w *WebsocketForwardProxy) transferMessages(_srcConn, _dstConn *websocket.C
 					}
 					// 远端关闭连接，释放资源
 					w.Close(true, false, false)
-					if isC2T {
+					if isC2T == true {
 						w.clientReadMutex.Unlock()
 					} else {
 						w.targetReadMutex.Unlock()
