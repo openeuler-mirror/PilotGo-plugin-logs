@@ -183,7 +183,7 @@ func (jclient *JournaldClient) ProcessData(_cmd *exec.Cmd, _data_type public.Std
 		return
 	}
 	cmd_stderr, err := _cmd.StderrPipe()
-	if err != nil {
+	if nil != err {
 		global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("cannot get stderr pipe: %s", err), false, false)
 		jclient.Close(true, false, false)
 		return
