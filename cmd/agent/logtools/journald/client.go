@@ -232,7 +232,7 @@ func (jclient *JournaldClient) WriteMessageToClient() {
 			// 日志条目查询
 			case public.LogEntryData:
 				jdata.Type = public.LogEntryData
-				if jclient.options.Notail {
+				if jclient.options.Notail == true {
 					// 分页查询
 					var raw_page_entries []string
 					var ok bool
