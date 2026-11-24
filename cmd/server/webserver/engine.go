@@ -48,7 +48,7 @@ func InitWebServer() {
 		global.ERManager.ErrorTransmit("webserver", "info", errors.Errorf("logs server started on %s", conf.Global_Config.Logs.Addr), false, false)
 		if conf.Global_Config.Logs.Https_enabled == true {
 			if err := web.ListenAndServeTLS(conf.Global_Config.Logs.CertFile, conf.Global_Config.Logs.KeyFile); nil != err {
-				if strings.Contains(err.Error(), "Server closed") {
+				if strings.Contains(err.Error(), "Server closed") == true {
 					err = errors.New(err.Error())
 					global.ERManager.ErrorTransmit("webserver", "info", err, false, false)
 					return
