@@ -42,7 +42,7 @@ func RunCommandHandle(_ctx *gin.Context) {
 	command_type := _ctx.Query("type")
 	if "install" == command_type {
 		command = CommandInstall_Cmd
-	} else if command_type == "uninstall" {
+	} else if "uninstall" == command_type {
 		command = CommandRemove_Cmd
 	} else {
 		response.Fail(_ctx, nil, "请重新检查命令参数type")
