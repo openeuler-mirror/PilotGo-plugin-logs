@@ -92,7 +92,7 @@ func (erm *ErrorReleaseManagement) errorFactory() {
 			}
 
 			_terror, ok := _error.(*FinalError)
-			if !ok {
+			if ok == false {
 				logger.Error("plain error: %s", _error.Error())
 				continue
 			}
