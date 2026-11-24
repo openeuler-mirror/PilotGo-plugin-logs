@@ -126,7 +126,7 @@ OuterLoop:
 			switch jmsg.Type {
 			case public.UpdateOptionsMsg:
 				// TODO: 连续发送相同的查询请求暂时跳过
-				if jclient.options == jmsg.JOptions {
+				if jmsg.JOptions == jclient.options {
 					time.Sleep(1 * time.Second)
 					continue OuterLoop
 				}
