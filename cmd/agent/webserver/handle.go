@@ -47,7 +47,7 @@ func entryHandle(_w http.ResponseWriter, _r *http.Request) {
 	jclient.ID = _r.Header.Get("clientId")
 
 	jclient.Active = true
-	if logtools.LogCollector == nil {
+	if nil == logtools.LogCollector {
 		global.ERManager.ErrorTransmit("webserver", "error", errors.New("logcollector is nil"), false, false)
 		_w.Write([]byte("logcollector is nil"))
 		return
