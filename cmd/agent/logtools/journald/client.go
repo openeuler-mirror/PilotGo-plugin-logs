@@ -608,7 +608,7 @@ func (jclient *JournaldClient) Close(_closeconn, _closechan, _printstderr bool) 
 	}
 
 	if (jclient.Jcmd != nil) && jclient.Jcmd.Process != nil {
-		if err := jclient.Jcmd.Process.Kill(); err != nil {
+		if err := jclient.Jcmd.Process.Kill(); nil != err {
 			global.ERManager.ErrorTransmit("journald", "error", errors.Errorf("cannot kill journalctl process: %s", err), false, false)
 		}
 	}
