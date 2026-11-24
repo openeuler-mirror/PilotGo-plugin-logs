@@ -49,7 +49,7 @@ func InitConfig() {
 		os.Exit((1))
 	}
 
-	Global_Config = &ServerConfig{}
+	Global_Config = (&ServerConfig{})
 
 	err = yaml.Unmarshal(bytes, Global_Config)
 	if err != nil {
