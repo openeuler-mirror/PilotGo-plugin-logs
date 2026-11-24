@@ -353,7 +353,7 @@ func (jclient *JournaldClient) generateEntry(_raw_entry map[string]interface{}) 
 	if _raw_entry["PRIORITY"] != nil && len(_raw_entry["PRIORITY"].(string)) != 0 {
 		entry["level"] = _raw_entry["PRIORITY"].(string)
 	}
-	if _raw_entry["MESSAGE"].(string) != "" {
+	if len(_raw_entry["MESSAGE"].(string)) != 0 {
 		entry["message"] = _raw_entry["MESSAGE"].(string)
 	}
 	if _raw_entry["_TRANSPORT"].(string) != "" {
